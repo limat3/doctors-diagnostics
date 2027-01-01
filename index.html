@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="light">
+<meta name="theme-color" content="#14317a">
+<script>document.documentElement.className = "js";</script>
 <title>Patient Portal | Doctor's Diagnostics Services</title>
 <style>
   :root {
@@ -21,7 +23,21 @@
   a { color: var(--accent); }
   a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-  header { border-bottom: 1px solid var(--line); }
+  html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+  section[id] { scroll-margin-top: 72px; }
+  header { position: sticky; top: 0; z-index: 40; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .brand { display: none; position: fixed; z-index: 50; left: 0; top: 0; }
+  .js .brand { display: block; }
+  .brand img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  .bmark { opacity: 0; }
+  .slot { width: 100%; max-width: 340px; aspect-ratio: 1000 / 470; margin: 0 0 28px; }
+  .slotimg { display: block; width: 100%; height: 100%; }
+  .js .slotimg { visibility: hidden; }
+  .word { margin-left: 60px; transition: none; }
+  .js .word { opacity: 0; }
+  button, a.bookbtn, .actions a, .side a { min-height: 44px; }
+  a.bookbtn { display: inline-flex; align-items: center; }
+  .actions a { display: inline-flex; align-items: center; }
   header .wrap { display: flex; justify-content: space-between; align-items: center; height: 64px; }
   .word { font-weight: 700; letter-spacing: .18em; font-size: 15px; color: var(--navy); text-decoration: none; }
   .word span { font-weight: 400; letter-spacing: .02em; color: var(--muted); margin-left: 10px; font-size: 14px; }
@@ -146,6 +162,7 @@
 </style>
 </head>
 <body>
+<a class="brand" id="brand" href="./" aria-label="Doctor's Diagnostics Services, home"><img class="bfull" src="logo.png" alt=""><img class="bmark" src="emblem.png" alt=""></a>
 <div class="topbar"><div class="wrap"><span>Call us: <a href="tel:+919442563337">94425 63337</a></span><a href="#book">Book a test</a></div></div>
 <header><div class="wrap">
   <a class="word" href="./">DOCTOR'S<span>Diagnostics Services</span></a>
@@ -154,7 +171,7 @@
 
 <div class="hero"><div class="wrap">
   <div class="intro">
-    <img class="logo" src="logo.png" alt="Doctor's Diagnostics Services - Accurate Results, Better Health">
+    <div class="slot" id="slot"><img class="slotimg" src="logo.png" alt="Doctor's Diagnostics Services - Accurate Results, Better Health"></div>
     <p class="eyebrow">Patient portal</p>
     <h1>Your results, in one secure place.</h1>
     <p class="lead">View and download your bill and test report, any time, from the link we sent to your phone.</p>
@@ -359,6 +376,7 @@
       $('docs').hidden = false;
       document.body.classList.add('done');
       scrollTo(0, 0);
+      place();
     } catch (e) {
       showError($('verifyError'), e.message || 'Could not connect. Please check your internet and try again.');
     }
@@ -366,6 +384,28 @@
     btn.textContent = 'View reports';
   };
 
+
+  // ---- logo morph: the banner logo shrinks into the top-left mark as the page scrolls ----
+  const brand = $('brand'), slot = $('slot'), word = document.querySelector('.word');
+  const MARK = 48, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t;
+  function place() {
+    const hw = document.querySelector('header .wrap').getBoundingClientRect(), s = slot.getBoundingClientRect();
+    const endLeft = hw.left + 24, endTop = 8, inBanner = s.width > 0 && !document.body.classList.contains('done');
+    const D = inBanner ? Math.max(s.top + scrollY - endTop, 1) : 1;
+    const e = inBanner ? clamp(scrollY / D, 0, 1) : 1, k = e * e * (3 - 2 * e);
+    brand.style.width = (inBanner ? lerp(s.width, MARK, k) : MARK) + 'px';
+    brand.style.height = (inBanner ? lerp(s.height, MARK, k) : MARK) + 'px';
+    brand.style.transform = 'translate(' + (inBanner ? lerp(s.left, endLeft, k) : endLeft) + 'px,' + (inBanner ? lerp(s.top, endTop, k) : endTop) + 'px)';
+    brand.querySelector('.bfull').style.opacity = clamp(1 - (k - .1) / .5, 0, 1);
+    brand.querySelector('.bmark').style.opacity = clamp((k - .25) / .5, 0, 1);
+    word.style.opacity = clamp((k - .6) / .4, 0, 1);
+  }
+  let raf = 0;
+  const queue = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; place(); }); };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  addEventListener('load', place);
+  place();
 
   // ---- booking form ----
   $('bDate').min = new Date().toISOString().slice(0, 10);
