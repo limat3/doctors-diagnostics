@@ -1,0 +1,612 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><base target="_blank"><meta name="color-scheme" content="light dark">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Staff | Doctor's Diagnostics Services</title>
+<meta name="theme-color" content="#14317a">
+<link rel="manifest" href="manifest-staff.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script>
+  try { var t = localStorage.getItem('helixaTheme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+</script>
+<style>
+  :root {
+    --bg: #f5f5f7; --card: #fff; --ink: #1d1d1f; --muted: #6e6e73; --line: rgba(0,0,0,.08); --line2: rgba(0,0,0,.2);
+    --accent: #0a5bd6; --btn: #0a5bd6; --soft: rgba(10,91,214,.1); --okb: #1f8a3b; --ok: #1f8a3b; --ok-soft: rgba(31,138,59,.12);
+    --warn: #9a5b00; --warn-soft: rgba(255,159,10,.16); --bad: #d70015; --bar: rgba(245,245,247,.8); --field: #fff; --seg: rgba(120,120,128,.14);
+    --shadow: 0 1px 2px rgba(0,0,0,.05), 0 10px 30px rgba(0,0,0,.06); color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #161618; --card: #242427; --ink: #f5f5f7; --muted: #a1a1a6; --line: rgba(255,255,255,.1); --line2: rgba(255,255,255,.24);
+      --accent: #4d9bff; --btn: #0a68e8; --soft: rgba(77,155,255,.16); --ok: #3ddc6b; --ok-soft: rgba(61,220,107,.14);
+      --warn: #ffb340; --warn-soft: rgba(255,179,64,.16); --bad: #ff6b6b; --bar: rgba(22,22,24,.8); --field: #1c1c1e; --seg: rgba(118,118,128,.28);
+      --shadow: 0 1px 2px rgba(0,0,0,.4); color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #161618; --card: #242427; --ink: #f5f5f7; --muted: #a1a1a6; --line: rgba(255,255,255,.1); --line2: rgba(255,255,255,.24);
+    --accent: #4d9bff; --btn: #0a68e8; --soft: rgba(77,155,255,.16); --ok: #3ddc6b; --ok-soft: rgba(61,220,107,.14);
+    --warn: #ffb340; --warn-soft: rgba(255,179,64,.16); --bad: #ff6b6b; --bar: rgba(22,22,24,.8); --field: #1c1c1e; --seg: rgba(118,118,128,.28);
+    --shadow: 0 1px 2px rgba(0,0,0,.4); color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-size: 15px; line-height: 1.4; letter-spacing: -.01em;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+  [hidden] { display: none !important; }
+
+  header { position: sticky; top: 0; z-index: 10; background: var(--bar); border-bottom: 1px solid var(--line);
+    -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); }
+  .wrap { max-width: 680px; margin: 0 auto; }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 12px 16px 0; }
+  .brand { display: flex; align-items: center; gap: 9px; font-size: 16px; }
+  .brand b { font-weight: 700; } .brand .sub { color: var(--muted); }
+  .mark { width: 28px; height: 28px; border-radius: 8px; color: #fff; font-weight: 800; font-size: 15px; display: grid; place-items: center;
+    background: linear-gradient(135deg, #14317a, #1f5fc4 70%, #4caf2a); }
+  .actions { display: flex; align-items: center; gap: 8px; }
+  .icon { width: 34px; height: 34px; border-radius: 50%; border: 0; background: var(--seg); color: var(--ink); display: grid; place-items: center; cursor: pointer; transition: transform .1s, filter .15s; }
+  .icon:hover { filter: brightness(.95); } .icon:active { transform: scale(.93); }
+  .pillbtn { background: var(--okb); color: #fff; font-weight: 600; font-size: 14px; padding: 8px 14px; border-radius: 999px; text-decoration: none; white-space: nowrap; transition: transform .1s, filter .15s; }
+  .pillbtn:hover { filter: brightness(1.1); } .pillbtn:active { transform: scale(.96); }
+  @media (max-width: 440px) { .pillbtn span { display: none; } .pillbtn { padding: 8px 12px; } }
+
+  .tabs { display: flex; gap: 2px; background: var(--seg); border-radius: 11px; padding: 3px; margin: 12px 16px 12px; overflow-x: auto; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs button { flex: 1 0 auto; display: flex; align-items: center; justify-content: center; gap: 6px; border: 0; background: none; color: var(--muted);
+    font: inherit; font-size: 14px; font-weight: 600; padding: 7px 14px; border-radius: 8px; cursor: pointer; white-space: nowrap; transition: background .15s, color .15s; }
+  .tabs button:hover { color: var(--ink); }
+  .tabs button.on { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.14); }
+  .tabs i { font-style: normal; background: var(--btn); color: #fff; font-size: 11px; font-weight: 700; min-width: 18px; height: 18px; border-radius: 9px; padding: 0 5px; display: inline-grid; place-items: center; }
+
+  main { max-width: 680px; margin: 0 auto; padding: 16px 16px 80px; }
+  h1 { font-size: 26px; line-height: 1.15; letter-spacing: -.025em; font-weight: 700; margin: 4px 4px 4px; }
+  .hint { color: var(--muted); font-size: 14px; margin: 0 4px 14px; }
+  .group { background: var(--card); border-radius: 16px; box-shadow: var(--shadow); overflow: hidden; }
+  .group:empty { display: none; }
+  .item { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-top: 1px solid var(--line); }
+  .item:first-child { border-top: 0; }
+  .col { flex-direction: column; align-items: stretch; gap: 8px; }
+  .head { display: flex; align-items: center; gap: 12px; }
+  .av { flex: none; width: 38px; height: 38px; border-radius: 50%; background: var(--soft); color: var(--accent); display: grid; place-items: center; font-weight: 700; font-size: 14px; }
+  .info { flex: 1; min-width: 0; }
+  .name { font-weight: 600; word-break: break-word; }
+  .meta { color: var(--muted); font-size: 13px; word-break: break-word; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 6px; padding: 1px 7px; margin-right: 6px; }
+  .tag.bill { background: var(--soft); color: var(--accent); } .tag.report { background: var(--ok-soft); color: var(--ok); }
+  .pill { display: inline-block; font-size: 12px; border-radius: 6px; padding: 1px 7px; margin: 6px 5px 0 0; background: var(--soft); color: var(--accent); }
+  .pill.ok { background: var(--ok-soft); color: var(--ok); } .pill.wait { background: var(--warn-soft); color: var(--warn); }
+  .empty { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; color: var(--muted); padding: 34px 16px; }
+  .eico { width: 44px; height: 44px; border-radius: 50%; background: var(--soft); color: var(--accent); display: grid; place-items: center; }
+
+  a.send { background: var(--okb); color: #fff; text-decoration: none; font-weight: 600; border-radius: 10px; padding: 10px 18px; transition: transform .1s, filter .15s; }
+  a.send:hover { filter: brightness(1.1); } a.send:active { transform: scale(.96); }
+  .done { opacity: .5; } .done a.send { background: #8e8e93; pointer-events: none; }
+  button.act { background: var(--btn); color: #fff; border: 0; border-radius: 10px; padding: 11px 18px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: transform .1s, filter .15s; }
+  button.act:hover { filter: brightness(1.08); } button.act:active { transform: scale(.97); } button.act:disabled { opacity: .55; cursor: wait; }
+  button.act.sec { background: var(--soft); color: var(--accent); }
+  button.act.full { width: 100%; margin-top: 12px; padding: 13px; font-size: 15px; border-radius: 12px; }
+  button.link { background: none; border: 0; color: var(--accent); padding: 2px 0; font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
+  button.link:hover { text-decoration: underline; }
+
+  .drop { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; padding: 34px 16px; background: var(--card);
+    border: 1.5px dashed var(--line2); border-radius: 16px; color: var(--muted); transition: border-color .15s, background .15s; }
+  .drop.over { border-color: var(--accent); background: var(--soft); }
+  .drop b { color: var(--ink); font-size: 16px; } .drop small { font-size: 13px; }
+  .drop input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+  #upList { margin-top: 12px; }
+  .row { font-size: 14px; padding: 11px 14px; border-top: 1px solid var(--line); word-break: break-word; }
+  .row:first-child { border-top: 0; } .bad { color: var(--bad); } .good { color: var(--ok); }
+
+  input.f, input.tname, input.tprice { font: inherit; font-size: 15px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--field); color: var(--ink); transition: box-shadow .15s, border-color .15s; }
+  input.f:focus, input.tname:focus, input.tprice:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px var(--soft); }
+  input.f { width: 100%; margin-bottom: 12px; }
+  .pad { padding: 14px; }
+  .trow { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+  .trow:last-child { margin-bottom: 0; }
+  .tname { flex: 1; min-width: 0; } .tprice { width: 96px; }
+  .tbar { display: flex; gap: 8px; margin-top: 12px; }
+  .tbar .act { flex: 1; }
+
+  .item.tap { cursor: pointer; transition: background .15s; } .item.tap:hover { background: var(--soft); }
+  .go { flex: none; background: var(--soft); color: var(--accent); font-weight: 600; font-size: 13px; border-radius: 999px; padding: 6px 14px; }
+  .lab2 { font-size: 13px; font-weight: 600; color: var(--muted); margin: 20px 4px 8px; text-transform: uppercase; letter-spacing: .04em; }
+  a.send.sms { background: var(--btn); } .btns { display: flex; gap: 8px; }
+  .pick { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+  details.bulk { margin-top: 22px; } details.bulk summary { cursor: pointer; color: var(--accent); font-weight: 600; padding: 8px 4px; }
+  .monthbar { display: flex; gap: 8px; margin-bottom: 12px; } .monthbar input { margin: 0; flex: 1; } .monthbar .act { flex: none; }
+  #toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 16px); background: rgba(30,30,32,.94); color: #fff; padding: 10px 18px; border-radius: 999px;
+    font-size: 14px; font-weight: 500; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; max-width: 90vw; text-align: center; z-index: 20; }
+  #toast.show { opacity: 1; transform: translate(-50%, 0); } #toast.bad { background: #b3261e; }
+</style></head><body>
+<header><div class="wrap">
+  <div class="top">
+    <div class="brand"><span class="mark">D</span><b>Doctor's</b><span class="sub">Staff</span></div>
+    <div class="actions">
+      <button class="icon" id="logout" type="button" title="Log out" aria-label="Log out"></button>
+      <button class="icon" id="refresh" type="button" title="Refresh" aria-label="Refresh"></button>
+      <button class="icon" id="themeBtn" type="button" title="Light or dark mode" aria-label="Switch between light and dark mode"></button>
+      <a id="newPatient" class="pillbtn" href="" target="_blank" rel="noopener">+ <span>New patient</span></a>
+    </div>
+  </div>
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" data-tab="upload">Upload <i id="bUp" hidden></i></button>
+    <button type="button" role="tab" data-tab="release">Release <i id="bRel" hidden></i></button>
+    <button type="button" role="tab" data-tab="send">Send <i id="bSend" hidden></i></button>
+    <button type="button" role="tab" data-tab="patients">Patients</button>
+    <button type="button" role="tab" data-tab="bills">Bills</button>
+    <button type="button" role="tab" data-tab="tests">Tests</button>
+  </div>
+</div></header>
+
+<main>
+  <section class="panel" id="tab-upload" hidden>
+    <h1>Upload reports</h1>
+    <p class="hint">Patients waiting for a report. Tap a name, choose the PDF, and it is uploaded and ready to send.</p>
+    <div class="group pad" id="confirm" hidden>
+      <div id="cTxt" style="font-weight:600"></div>
+      <div class="tbar"><button type="button" class="act sec" id="cNo">Cancel</button><button type="button" class="act" id="cYes">Upload and release</button></div>
+    </div>
+    <div class="lab2" id="readyLab" hidden>Ready to send</div>
+    <div class="group" id="ready"></div>
+    <input id="pSearch" class="f" type="search" placeholder="Search name, mobile or Customer ID" autocomplete="off" style="margin-top:12px">
+    <div class="group" id="pend"></div>
+    <input id="one" class="pick" type="file" accept="application/pdf" tabindex="-1" aria-hidden="true">
+    <details class="bulk">
+      <summary>Upload many files by Customer ID name</summary>
+      <p class="hint" style="margin-top:8px">Name each PDF with the Customer ID, for example LAB-2026-12-0001.pdf. These go to the Release tab for checking.</p>
+      <label class="drop" id="drop">
+        <input id="files" type="file" accept="application/pdf" multiple>
+        <span class="eico" id="dropIco"></span>
+        <b>Choose PDF files</b>
+        <small>or drop them here</small>
+      </label>
+      <div class="group" id="upList"></div>
+      <button id="upGo" class="act full" type="button" hidden>Upload</button>
+    </details>
+  </section>
+
+  <section class="panel" id="tab-release" hidden>
+    <h1>Check and release</h1>
+    <p class="hint">Open each report, confirm the patient name on the PDF matches, then release it to the patient.</p>
+    <div class="group" id="rev"></div>
+  </section>
+
+  <section class="panel" id="tab-send" hidden>
+    <h1>Send queue</h1>
+    <p class="hint">Tap Send and WhatsApp opens with the message ready. Press send there.</p>
+    <div class="group" id="list"></div>
+  </section>
+
+  <section class="panel" id="tab-patients" hidden>
+    <h1>Patients</h1>
+    <p class="hint">Everyone registered, newest first. To correct a registration, submit the Form again with the same Customer ID.</p>
+    <input id="search" class="f" type="search" placeholder="Search name, mobile or Customer ID" autocomplete="off">
+    <div class="group" id="people"></div>
+  </section>
+
+  <section class="panel" id="tab-tests" hidden>
+    <h1>Test list and prices</h1>
+    <p class="hint">Changes update the registration Form at once. Bills already made keep their old prices.</p>
+    <div class="group pad" id="tests"></div>
+    <div class="tbar">
+      <button type="button" class="act sec" id="addTest">+ Add test</button>
+      <button type="button" class="act" id="saveTests">Save changes</button>
+    </div>
+  </section>
+  <section class="panel" id="tab-bills" hidden>
+    <h1>Monthly bill list</h1>
+    <p class="hint">One row for each test taken. Pick a month, check the list, then download it for Excel.</p>
+    <div class="monthbar"><input id="month" class="f" type="month" placeholder="YYYY-MM"><button type="button" class="act" id="dl">Download</button></div>
+    <p class="hint" id="billSum"></p>
+    <div class="group" id="billRows"></div>
+  </section>
+</main>
+<div id="toast" role="status"></div>
+
+<script>
+  // Session token from the staff login page; the server drops it after a few hours.
+  const API_URL = 'https://script.google.com/macros/s/AKfycbyy_WutlceccRWhphVxbNyLijGEpbma9aZdDYvh_maxA5mS_9vZxHIZygmWDINPh7djFg/exec';
+  const KEY = localStorage.getItem('ddsStaffToken') || '';
+  const leave = () => { localStorage.removeItem('ddsStaffToken'); location.replace('staff.html'); };
+  if (!KEY) leave();
+  if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  const $ = id => document.getElementById(id);
+  // text/plain keeps this a simple request, so Apps Script needs no CORS preflight.
+  const call = async (fn, ...a) => {
+    const r = await (await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ action: 'staff', fn, args: a }) })).json();
+    if (r.error === 'Not allowed') leave();
+    if (r.error) throw new Error(r.error);
+    return r.result;
+  };
+  const svg = (inner, s) => '<svg width="' + (s || 18) + '" height="' + (s || 18) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + inner + '</svg>';
+  const ICON = {
+    out: svg('<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/>', 16),
+    refresh: svg('<path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/>', 16),
+    moon: svg('<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>', 16),
+    sun: svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>', 16),
+    upload: svg('<path d="M12 16V4M7 9l5-5 5 5"/><path d="M5 20h14"/>', 22),
+    check: svg('<path d="M5 13l4 4L19 7"/>', 22),
+    inbox: svg('<path d="M4 13l2-8h12l2 8"/><path d="M4 13v6h16v-6h-5l-1 2h-4l-1-2z"/>', 22),
+  };
+  const div = (cls, text) => { const d = document.createElement('div'); d.className = cls; d.textContent = text; return d; };
+  const initials = n => String(n).split(' ').filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase() || '?';
+  const empty = (icon, text) => {
+    const d = document.createElement('div');
+    d.className = 'empty';
+    const i = document.createElement('span');
+    i.className = 'eico';
+    i.innerHTML = icon; // constant markup, no user data
+    d.append(i, text);
+    return d;
+  };
+  let toastTimer;
+  function toast(msg, bad) {
+    const t = $('toast');
+    t.textContent = msg;
+    t.className = 'show' + (bad ? ' bad' : '');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { t.className = ''; }, 3200);
+  }
+  function badge(id, n) { $(id).textContent = n; $(id).hidden = !n; }
+
+  // ---- light / dark ----
+  const root = document.documentElement;
+  const isDark = () => (root.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
+  const paintTheme = () => { $('themeBtn').innerHTML = isDark() ? ICON.sun : ICON.moon; };
+  $('themeBtn').onclick = () => {
+    const next = isDark() ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('helixaTheme', next); } catch (e) {}
+    paintTheme();
+  };
+  $('refresh').innerHTML = ICON.refresh;
+  $('logout').innerHTML = ICON.out;
+  $('logout').onclick = leave;
+  const form = localStorage.getItem('ddsStaffForm');
+  if (form) $('newPatient').setAttribute('href', form);
+  $('dropIco').innerHTML = ICON.upload;
+  paintTheme();
+  if (!$('newPatient').getAttribute('href')) $('newPatient').hidden = true;
+
+  // ---- tabs ----
+  const tabs = [...document.querySelectorAll('.tabs button')];
+  let current = 'send';
+  function show(name) {
+    current = name;
+    tabs.forEach(b => { const on = b.dataset.tab === name; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+    document.querySelectorAll('.panel').forEach(p => { p.hidden = p.id !== 'tab-' + name; });
+    try { sessionStorage.setItem('helixaTab', name); } catch (e) {}
+    if (name === 'patients') loadPatients();
+    if (name === 'tests') loadTests();
+    if (name === 'upload') { call('patients', KEY).then(p => { known = p; }); loadPending(); }
+    if (name === 'bills') loadBills();
+  }
+  tabs.forEach(b => { b.onclick = () => show(b.dataset.tab); });
+
+  // ---- send queue ----
+  function load() {
+    call('queue', KEY).then(items => {
+      badge('bSend', items.length);
+      const box = $('list');
+      box.replaceChildren();
+      if (!items.length) { box.append(empty(ICON.check, 'All messages sent')); return; }
+      items.forEach(it => {
+        const row = document.createElement('div');
+        row.className = 'item';
+        const info = div('info', '');
+        info.append(div('name', it.name));
+        const meta = div('meta', '');
+        const tag = document.createElement('span');
+        tag.className = 'tag ' + it.type;
+        tag.textContent = it.type === 'bill' ? 'Bill' : 'Report';
+        meta.append(tag, it.id + ' · ' + it.mobile);
+        info.append(meta);
+        const a = document.createElement('a');
+        a.className = 'send';
+        a.href = it.url;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = 'Send';
+        a.onclick = () => {
+          row.classList.add('done');
+          a.textContent = 'Sent';
+          call('markSent', KEY, it.id, it.type).then(() => setTimeout(load, 900),
+            () => { row.classList.remove('done'); a.textContent = 'Send'; toast('Could not mark as sent. Try again.', true); });
+        };
+        row.append(div('av', initials(it.name)), info, a);
+        box.append(row);
+      });
+    }, e => { $('list').replaceChildren(div('empty', 'Error: ' + e.message)); });
+  }
+
+  // ---- upload ----
+  let known = {}, queued = [];
+  call('patients', KEY).then(p => { known = p; }, () => {});
+  const files = $('files'), upList = $('upList'), upGo = $('upGo'), drop = $('drop');
+  ['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
+  ['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
+  drop.addEventListener('drop', e => { files.files = e.dataTransfer.files; files.onchange(); });
+  files.onchange = () => {
+    upList.replaceChildren();
+    queued = [];
+    [...files.files].forEach(f => {
+      const m = f.name.toUpperCase().match(/LAB-[0-9]{4}-[0-9]{2}-[0-9]{4}/);
+      const id = m && known[m[0]] ? m[0] : null;
+      const row = div('row ' + (id ? '' : 'bad'), id ? f.name + '  →  ' + known[id] + ' (' + id + ')' : f.name + '  →  no matching patient, skipped');
+      upList.append(row);
+      if (id) queued.push({ f: f, id: id, row: row });
+    });
+    upGo.hidden = !queued.length;
+    upGo.textContent = 'Upload ' + queued.length + ' report' + (queued.length > 1 ? 's' : '');
+  };
+  const toB64 = f => new Promise((ok, fail) => { const r = new FileReader(); r.onload = () => ok(r.result.split(',')[1]); r.onerror = fail; r.readAsDataURL(f); });
+  upGo.onclick = async () => {
+    upGo.disabled = true;
+    let done = 0;
+    for (const q of queued) {
+      q.row.textContent += '  …';
+      try {
+        await call('uploadReport', KEY, q.id, q.f.name, await toB64(q.f));
+        q.row.className = 'row good';
+        q.row.textContent = q.f.name + '  ✓ uploaded';
+        done++;
+      } catch (e) {
+        q.row.className = 'row bad';
+        q.row.textContent = q.f.name + '  ✗ ' + e.message;
+      }
+    }
+    queued = [];
+    files.value = '';
+    upGo.hidden = true;
+    upGo.disabled = false;
+    loadReview();
+    if (done) { toast(done + ' uploaded. Check and release next.'); }
+  };
+
+  // ---- check and release ----
+  async function view(id) {
+    const w = window.open('', '_blank');
+    try {
+      const bytes = Uint8Array.from(atob(await call('fileData', KEY, id)), c => c.charCodeAt(0));
+      w.location = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+    } catch (e) { w.close(); toast(e.message, true); }
+  }
+  function loadReview() {
+    call('review', KEY).then(items => {
+      badge('bRel', items.length);
+      const box = $('rev');
+      box.replaceChildren();
+      if (!items.length) { box.append(empty(ICON.inbox, 'Nothing waiting for release')); return; }
+      items.forEach(it => {
+        const card = document.createElement('div');
+        card.className = 'item col';
+        const head = document.createElement('div');
+        head.className = 'head';
+        const info = div('info', '');
+        info.append(div('name', it.name), div('meta', it.id));
+        head.append(div('av', initials(it.name)), info);
+        card.append(head);
+        it.files.forEach(f => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'link';
+          b.textContent = 'View ' + f.name;
+          b.onclick = () => view(f.id);
+          card.append(b);
+        });
+        const go = document.createElement('button');
+        go.type = 'button';
+        go.className = 'act';
+        go.textContent = 'Release to patient';
+        go.onclick = () => {
+          go.disabled = true;
+          call('release', KEY, it.id).then(() => { toast('Released. It is now in the Send tab.'); loadReview(); load(); },
+            e => { go.disabled = false; toast(e.message, true); });
+        };
+        card.append(go);
+        box.append(card);
+      });
+    }, e => { $('rev').replaceChildren(div('empty', 'Error: ' + e.message)); });
+  }
+
+  // ---- patients ----
+  let people = [];
+  const search = $('search'), peopleBox = $('people');
+  function drawPeople() {
+    const term = search.value.trim().toLowerCase();
+    peopleBox.replaceChildren();
+    const shown = people.filter(p => (p.id + ' ' + p.name + ' ' + p.mobile).toLowerCase().includes(term));
+    if (!shown.length) { peopleBox.append(empty(ICON.inbox, 'No patients found')); return; }
+    shown.forEach(p => {
+      const card = document.createElement('div');
+      card.className = 'item';
+      const info = div('info', '');
+      info.append(div('name', p.name), div('meta', p.id + ' · ' + p.mobile + ' · ' + p.date));
+      if (p.tests) info.append(div('meta', p.tests));
+      const row = document.createElement('div');
+      [['Bill ' + p.bill, p.bill === 'sent' ? 'ok' : (p.bill === 'ready' ? 'wait' : '')],
+       ['Report ' + p.report, p.report === 'sent' ? 'ok' : (p.report === 'pending' ? '' : 'wait')],
+       [p.paid ? 'Paid' : 'Not paid', p.paid ? 'ok' : 'wait']].forEach(x => {
+        const s = document.createElement('span');
+        s.className = 'pill ' + x[1];
+        s.textContent = x[0];
+        row.append(s);
+      });
+      info.append(row);
+      card.append(div('av', initials(p.name)), info);
+      peopleBox.append(card);
+    });
+  }
+  search.oninput = drawPeople;
+  function loadPatients() {
+    call('patientList', KEY).then(p => { people = p; drawPeople(); }, e => { peopleBox.replaceChildren(div('empty', 'Error: ' + e.message)); });
+  }
+
+  // ---- test list and prices ----
+  const testBox = $('tests');
+  let testsLoaded = false;
+  function testRow(t) {
+    const row = document.createElement('div');
+    row.className = 'trow';
+    const n = document.createElement('input');
+    n.className = 'tname';
+    n.placeholder = 'Test name';
+    n.value = t.name;
+    const p = document.createElement('input');
+    p.className = 'tprice';
+    p.type = 'number';
+    p.min = '1';
+    p.step = 'any';
+    p.placeholder = 'Price';
+    p.value = t.price || '';
+    const x = document.createElement('button');
+    x.type = 'button';
+    x.className = 'link';
+    x.textContent = 'Remove';
+    x.onclick = () => row.remove();
+    row.append(n, p, x);
+    testBox.append(row);
+    return n;
+  }
+  function loadTests() {
+    if (testsLoaded) return;
+    call('tests', KEY).then(list => { testBox.replaceChildren(); list.forEach(testRow); testsLoaded = true; },
+      e => toast('Could not load tests: ' + e.message, true));
+  }
+  $('addTest').onclick = () => testRow({ name: '', price: '' }).focus();
+  $('saveTests').onclick = async ev => {
+    const btn = ev.target;
+    const list = [...testBox.children].map(r => ({ name: r.children[0].value, price: r.children[1].value }))
+      .filter(t => t.name.trim() || t.price);
+    btn.disabled = true;
+    try {
+      const n = await call('saveTests', KEY, list);
+      toast('Saved ' + n + ' tests. The registration Form is updated.');
+    } catch (e) {
+      toast(e.message, true);
+    }
+    btn.disabled = false;
+  };
+
+  // ---- pending patients: tap, choose the PDF, upload and release ----
+  let pendingList = [], staged = null;
+  const pend = $('pend'), one = $('one'), confirmBox = $('confirm');
+  function drawPending() {
+    const term = $('pSearch').value.trim().toLowerCase();
+    pend.replaceChildren();
+    const shown = pendingList.filter(p => (p.id + ' ' + p.name + ' ' + p.mobile).toLowerCase().includes(term));
+    badge('bUp', pendingList.length);
+    if (!shown.length) { pend.append(empty(ICON.check, pendingList.length ? 'No match' : 'No patients waiting for a report')); return; }
+    shown.forEach(p => {
+      const row = document.createElement('div');
+      row.className = 'item tap';
+      const info = div('info', '');
+      info.append(div('name', p.name), div('meta', p.id + ' · ' + p.mobile + ' · ' + p.date));
+      if (p.tests) info.append(div('meta', p.tests));
+      row.append(div('av', initials(p.name)), info, div('go', 'Upload'));
+      row.onclick = () => { staged = { p: p, f: null }; one.value = ''; one.click(); };
+      pend.append(row);
+    });
+  }
+  function loadPending() {
+    call('pending', KEY).then(l => { pendingList = l; drawPending(); },
+      e => pend.replaceChildren(div('empty', 'Error: ' + e.message)));
+  }
+  $('pSearch').oninput = drawPending;
+  one.onchange = () => {
+    if (!staged || !one.files[0]) return;
+    staged.f = one.files[0];
+    $('cTxt').textContent = 'Upload ' + staged.f.name + ' to ' + staged.p.name + ' (' + staged.p.id + ') and release it?';
+    confirmBox.hidden = false;
+    confirmBox.scrollIntoView({ block: 'center' });
+  };
+  $('cNo').onclick = () => { staged = null; one.value = ''; confirmBox.hidden = true; };
+  $('cYes').onclick = async () => {
+    const s = staged, btn = $('cYes');
+    if (!s || !s.f) return;
+    btn.disabled = true;
+    try {
+      const r = await call('uploadAndRelease', KEY, s.p.id, await toB64(s.f));
+      pendingList = pendingList.filter(x => x.id !== s.p.id);
+      drawPending();
+      addReady(r);
+      toast('Uploaded for ' + r.name + '. Tap WhatsApp or SMS to send.');
+      load(); loadReview();
+    } catch (e) {
+      toast(e.message, true);
+    }
+    staged = null; one.value = ''; confirmBox.hidden = true; btn.disabled = false;
+  };
+  function addReady(r) {
+    $('readyLab').hidden = false;
+    const row = document.createElement('div');
+    row.className = 'item';
+    const info = div('info', '');
+    info.append(div('name', r.name), div('meta', r.id + ' · ' + r.mobile));
+    const btns = document.createElement('div');
+    btns.className = 'btns';
+    [['WhatsApp', r.wa, ''], ['SMS', r.sms, ' sms']].forEach(x => {
+      const a = document.createElement('a');
+      a.className = 'send' + x[2];
+      a.href = x[1];
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = x[0];
+      a.onclick = () => { row.classList.add('done'); call('markSent', KEY, r.id, 'report').then(() => setTimeout(load, 900), () => {}); };
+      btns.append(a);
+    });
+    row.append(div('av', initials(r.name)), info, btns);
+    $('ready').prepend(row);
+  }
+
+  // ---- monthly bill list ----
+  const monthIn = $('month');
+  let billData = { rows: [], total: 0 };
+  const now = new Date();
+  monthIn.value = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
+  function loadBills() {
+    const box = $('billRows');
+    if (!/^[0-9]{4}-[0-9]{2}$/.test(monthIn.value)) { toast('Enter the month as YYYY-MM', true); return; }
+    box.replaceChildren(div('empty', 'Loading…'));
+    call('billRows', KEY, monthIn.value).then(d => {
+      billData = d;
+      box.replaceChildren();
+      $('billSum').textContent = d.rows.length + ' rows · total ₹' + d.total;
+      if (!d.rows.length) { box.append(empty(ICON.inbox, 'No bills in this month')); return; }
+      d.rows.forEach(r => {
+        const row = document.createElement('div');
+        row.className = 'item';
+        const info = div('info', '');
+        info.append(div('name', r.name + ' · ' + r.mobile), div('meta', r.test + ' · ₹' + r.price), div('meta', r.id + ' · ' + r.date + (r.doctor ? ' · ' + r.doctor : '')));
+        const s = document.createElement('span');
+        s.className = 'pill ' + (r.paid === 'Paid' ? 'ok' : 'wait');
+        s.textContent = r.paid;
+        row.append(info, s);
+        box.append(row);
+      });
+    }, e => { box.replaceChildren(div('empty', 'Error: ' + e.message)); });
+  }
+  monthIn.onchange = loadBills;
+  $('dl').onclick = () => {
+    if (!billData.rows.length) { toast('Nothing to download for this month', true); return; }
+    const NL = String.fromCharCode(13, 10), cell = v => '"' + String(v).replace(/"/g, '""') + '"';
+    const lines = [['Date', 'Customer ID', 'Patient name', 'Mobile', 'Test', 'Price', 'Paid', 'Referring doctor']].concat(
+      billData.rows.map(r => [r.date, r.id, r.name, r.mobile, r.test, r.price, r.paid, r.doctor]),
+      [[], ['', '', '', '', 'Total', billData.total, '', '']]);
+    const blob = new Blob([String.fromCharCode(0xFEFF) + lines.map(l => l.map(cell).join(',')).join(NL)], { type: 'text/csv;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'bills-' + monthIn.value + '.csv';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  };
+
+  // ---- start ----
+  function loadAll() { load(); loadReview(); loadPending(); }
+  $('refresh').onclick = () => { loadAll(); if (current === 'patients') loadPatients(); toast('Refreshed'); };
+  let start = 'send';
+  try { start = sessionStorage.getItem('helixaTab') || 'send'; } catch (e) {}
+  show(start);
+  loadAll();
+  setInterval(loadAll, 60000);
+</script></body></html>
