@@ -291,6 +291,10 @@
   // ---- "did you send it?" confirmation ----
   const pendingSends = () => { try { return JSON.parse(localStorage.getItem('ddsAskSent') || '[]'); } catch (e) { return []; } };
   const savePending = p => localStorage.setItem('ddsAskSent', JSON.stringify(p));
+  function askLater(id, type, name) {
+    const p = pendingSends();
+    if (!p.some(x => x.id === id && x.type === type)) savePending(p.concat({ id, type, name }));
+  }
   function ask() {
     const p = pendingSends();
     $('ask').hidden = !p.length;
@@ -330,7 +334,7 @@
         a.rel = 'noopener';
         a.textContent = 'Send';
         // Not marked sent yet: staff confirm once they are back from WhatsApp / SMS (see ask()).
-        a.onclick = () => { const p = pendingSends(); if (!p.some(x => x.id === it.id && x.type === it.type)) savePending(p.concat({ id: it.id, type: it.type, name: it.name })); };
+        a.onclick = () => askLater(it.id, it.type, it.name);
         row.append(div('av', initials(it.name)), info, a);
         box.append(row);
       });
@@ -570,7 +574,7 @@
       a.target = '_blank';
       a.rel = 'noopener';
       a.textContent = x[0];
-      a.onclick = () => { row.classList.add('done'); call('markSent', KEY, r.id, 'report').then(() => setTimeout(load, 900), () => {}); };
+      a.onclick = () => askLater(r.id, 'report', r.name);
       btns.append(a);
     });
     row.append(div('av', initials(r.name)), info, btns);
