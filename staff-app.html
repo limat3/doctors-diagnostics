@@ -114,6 +114,10 @@
   .pick { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
   details.bulk { margin-top: 22px; } details.bulk summary { cursor: pointer; color: var(--accent); font-weight: 600; padding: 8px 4px; }
   .monthbar { display: flex; gap: 8px; margin-bottom: 12px; } .monthbar input { margin: 0; flex: 1; } .monthbar .act { flex: none; }
+  #ask { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 30; max-width: 460px; margin: 0 auto; background: var(--card); color: var(--ink); border: 1px solid var(--line2); border-radius: 16px; padding: 16px; box-shadow: 0 10px 40px rgba(0,0,0,.25); }
+  #ask p { margin: 0 0 12px; font-weight: 600; } #ask div { display: flex; gap: 10px; }
+  #ask button { flex: 1; font: inherit; font-weight: 600; padding: 12px; border-radius: 10px; border: 1px solid var(--line2); background: var(--card); color: var(--ink); cursor: pointer; }
+  #ask button.yes { background: var(--okb); border-color: transparent; color: #fff; }
   #toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 16px); background: rgba(30,30,32,.94); color: #fff; padding: 10px 18px; border-radius: 999px;
     font-size: 14px; font-weight: 500; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; max-width: 90vw; text-align: center; z-index: 20; }
   #toast.show { opacity: 1; transform: translate(-50%, 0); } #toast.bad { background: #b3261e; }
@@ -201,6 +205,7 @@
     <div class="group" id="billRows"></div>
   </section>
 </main>
+<div id="ask" role="alertdialog" aria-live="assertive" hidden><p id="askText"></p><div><button type="button" id="askNo">Not yet</button><button type="button" class="yes" id="askYes">Yes, sent</button></div></div>
 <div id="toast" role="status"></div>
 
 <script>
@@ -283,6 +288,23 @@
   }
   tabs.forEach(b => { b.onclick = () => show(b.dataset.tab); });
 
+  // ---- "did you send it?" confirmation ----
+  const pendingSends = () => { try { return JSON.parse(localStorage.getItem('ddsAskSent') || '[]'); } catch (e) { return []; } };
+  const savePending = p => localStorage.setItem('ddsAskSent', JSON.stringify(p));
+  function ask() {
+    const p = pendingSends();
+    $('ask').hidden = !p.length;
+    if (p.length) $('askText').textContent = 'Did you send the ' + p[0].type + ' to ' + p[0].name + '?';
+  }
+  $('askNo').onclick = () => { savePending(pendingSends().slice(1)); ask(); };
+  $('askYes').onclick = () => {
+    const it = pendingSends()[0];
+    $('askYes').disabled = true;
+    call('markSent', KEY, it.id, it.type).then(() => { savePending(pendingSends().slice(1)); ask(); load(); },
+      () => toast('Could not save. Try again.', true)).finally(() => { $('askYes').disabled = false; });
+  };
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) ask(); });
+
   // ---- send queue ----
   function load() {
     call('queue', KEY).then(items => {
@@ -307,12 +329,8 @@
         a.target = '_blank';
         a.rel = 'noopener';
         a.textContent = 'Send';
-        a.onclick = () => {
-          row.classList.add('done');
-          a.textContent = 'Sent';
-          call('markSent', KEY, it.id, it.type).then(() => setTimeout(load, 900),
-            () => { row.classList.remove('done'); a.textContent = 'Send'; toast('Could not mark as sent. Try again.', true); });
-        };
+        // Not marked sent yet: staff confirm once they are back from WhatsApp / SMS (see ask()).
+        a.onclick = () => { const p = pendingSends(); if (!p.some(x => x.id === it.id && x.type === it.type)) savePending(p.concat({ id: it.id, type: it.type, name: it.name })); };
         row.append(div('av', initials(it.name)), info, a);
         box.append(row);
       });
@@ -608,5 +626,6 @@
   try { start = sessionStorage.getItem('helixaTab') || 'send'; } catch (e) {}
   show(start);
   loadAll();
+  ask();
   setInterval(loadAll, 60000);
 </script></body></html>
