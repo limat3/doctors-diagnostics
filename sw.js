@@ -1,7 +1,7 @@
 // Offline shell for the install-to-home-screen app. Only this site's own files are cached:
 // report data comes from Google (another origin) and is never stored here.
-const CACHE = 'dds-v1';
-const SHELL = ['./', 'staff.html', 'logo.png', 'emblem.png', 'manifest.json', 'manifest-staff.json', 'icon-192.png', 'icon-512.png'];
+const CACHE = 'dds-v2';
+const SHELL = ['./', 'staff.html', 'logo.png', 'emblem.png', 'manifest.json', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
