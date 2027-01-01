@@ -6,6 +6,11 @@
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#14317a">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Doctor's Diagnostics">
 <script>document.documentElement.className = "js";</script>
 <title>Patient Portal | Doctor's Diagnostics Services</title>
 <style>
@@ -102,6 +107,8 @@
 
   .topbar { background: var(--navy); color: #fff; font-size: 13px; }
   .topbar .wrap { display: flex; justify-content: space-between; gap: 12px; padding-top: 8px; padding-bottom: 8px; }
+  .tb { display: flex; gap: 16px; align-items: center; }
+  #install { width: auto; margin: 0; min-height: 0; padding: 3px 12px; font-size: 13px; background: none; color: #fff; border: 1px solid rgba(255,255,255,.6); border-radius: 999px; }
   .topbar a { color: #fff; text-decoration: none; font-weight: 500; }
   .hr { display: flex; align-items: center; gap: 18px; }
   a.bookbtn { background: var(--green); color: #fff; font-weight: 600; font-size: 14px; padding: 9px 18px; border-radius: 6px; text-decoration: none; }
@@ -163,7 +170,7 @@
 </head>
 <body>
 <a class="brand" id="brand" href="./" aria-label="Doctor's Diagnostics Services, home"><img class="bfull" src="logo.png" alt=""><img class="bmark" src="emblem.png" alt=""></a>
-<div class="topbar"><div class="wrap"><span>Call us: <a href="tel:+919442563337">94425 63337</a></span><a href="#book">Book a test</a></div></div>
+<div class="topbar"><div class="wrap"><span>Call us: <a href="tel:+919442563337">94425 63337</a></span><span class="tb"><button type="button" id="install" hidden>Install app</button><a href="#book">Book a test</a></span></div></div>
 <header><div class="wrap">
   <a class="word" href="./">DOCTOR'S<span>Diagnostics Services</span></a>
   <span class="hr"><a class="call" href="tel:+919442563337"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>94425 63337</span></a><a class="bookbtn" href="#book">Book Now</a></span>
@@ -298,7 +305,10 @@
   const DOC_ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>';
 
   const $ = id => document.getElementById(id);
-  const token = new URLSearchParams(location.search).get('t');
+  // The link token is remembered on this device so the home-screen app can reopen to the number prompt.
+  const okTok = v => /^[a-f0-9]{32}$/.test(v || '') ? v : null;
+  let token = okTok(new URLSearchParams(location.search).get('t'));
+  try { if (token) localStorage.setItem('ddsLink', token); else token = okTok(localStorage.getItem('ddsLink')); } catch (e) {}
   let mobile = '';
 
   // text/plain keeps this a "simple" request, so Apps Script needs no CORS preflight.
@@ -406,6 +416,12 @@
   addEventListener('resize', queue);
   addEventListener('load', place);
   place();
+
+  if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  let installEvt = null;
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; $('install').hidden = false; });
+  addEventListener('appinstalled', () => { $('install').hidden = true; });
+  $('install').onclick = async () => { if (!installEvt) return; installEvt.prompt(); await installEvt.userChoice; installEvt = null; $('install').hidden = true; };
 
   // ---- booking form ----
   $('bDate').min = new Date().toISOString().slice(0, 10);

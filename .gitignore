@@ -10,3 +10,8 @@
 !.github/workflows/pages.yml
 !emblem.png
 !logo-bill.png
+!manifest.json
+!manifest-staff.json
+!sw.js
+!icon-192.png
+!icon-512.png
